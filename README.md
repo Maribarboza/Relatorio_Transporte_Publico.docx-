@@ -1,146 +1,131 @@
-# 🚍 Projeto de Análise de Dados - Transporte Público
+# 🚍 Análise de Dados: Transporte Público
 
-## 📌 Sobre o Projeto
+> Projeto de estudo com **dados fictícios**, simulando a análise de uma empresa de transporte público.
 
-Este projeto simula uma análise de dados realizada para uma empresa de transporte público.
+## 📌 Contexto e pergunta de negócio
 
-O objetivo foi identificar linhas com melhor e pior desempenho, analisar atrasos operacionais e propor melhorias para aumentar a eficiência do serviço.
+A empresa opera 5 linhas e precisa saber:
 
----
+1. Quais linhas têm pior desempenho em pontualidade?
+2. Os atrasos estão concentrados em poucas linhas?
+3. Onde investir primeiro para melhorar o serviço?
 
-## 🎯 Objetivos
+## 📊 Dados
 
-- Identificar linhas com maior e menor número de passageiros.
-- Identificar linhas com maior e menor número de atrasos.
-- Avaliar o desempenho operacional das linhas.
-- Gerar recomendações para melhoria do serviço.
-
----
-
-## 📊 Dados Utilizados
+> 👉 Informe a unidade e o período: [ex.: passageiros por dia / por mês; atrasos no mesmo período].
 
 | Linha | Passageiros | Atrasos |
-|---------|---------:|---------:|
-| A | 1200 | 5 |
+|---|---|---|
+| A | 1.200 | 5 |
 | B | 900 | 15 |
-| C | 1500 | 3 |
+| C | 1.500 | 3 |
 | D | 800 | 20 |
-| E | 1700 | 2 |
+| E | 1.700 | 2 |
+| **Total** | **6.100** | **45** |
 
----
+## 🧹 Verificação dos dados
 
-## 🧹 Limpeza e Verificação
-
-- Não foram encontrados valores faltantes.
-- Não foram encontrados registros duplicados.
-- Todos os dados utilizados são consistentes.
-
----
+- ✅ Sem valores faltantes
+- ✅ Sem registros duplicados
+- ✅ Valores consistentes (nenhum negativo)
 
 ## 📈 Resultados
 
-### Linhas que transportam mais passageiros
+### Ranking por passageiros
 
-| Linha | Passageiros |
-|---------|---------:|
-| E | 1700 |
-| C | 1500 |
-| A | 1200 |
+E (1.700) > C (1.500) > A (1.200) > B (900) > D (800)
 
-### Linhas que transportam menos passageiros
+### Ranking por atrasos (do pior ao melhor)
 
-| Linha | Passageiros |
-|---------|---------:|
-| D | 800 |
-| B | 900 |
+D (20) > B (15) > A (5) > C (3) > E (2)
 
-### Linhas com mais atrasos
+### Taxa de atrasos por 1.000 passageiros
 
-| Linha | Atrasos |
-|---------|---------:|
-| D | 20 |
-| B | 15 |
+Comparar atrasos brutos engana, porque linhas maiores têm mais viagens. Por isso calculei a taxa:
 
-### Linhas com menos atrasos
+`taxa = atrasos ÷ passageiros × 1.000`
 
-| Linha | Atrasos |
-|---------|---------:|
-| E | 2 |
-| C | 3 |
+| Linha | Atrasos | Passageiros | Taxa por 1.000 pass. |
+|---|---|---|---|
+| D | 20 | 800 | **25,0** |
+| B | 15 | 900 | **16,7** |
+| A | 5 | 1.200 | 4,2 |
+| C | 3 | 1.500 | 2,0 |
+| E | 2 | 1.700 | **1,2** |
+| **Média geral** | 45 | 6.100 | 7,4 |
 
----
+### Concentração dos atrasos
 
-## 🏆 Avaliação de Desempenho
+- A Linha D responde por **44% dos atrasos** (20 de 45) com apenas **13% dos passageiros**.
+- Linhas B e D juntas: **78% dos atrasos** com **28% dos passageiros**.
 
-### Melhor desempenho
+O problema está concentrado em duas linhas, o que facilita agir.
 
-**Linha E**
-- Maior número de passageiros.
-- Menor quantidade de atrasos.
+## 🏆 Avaliação de desempenho
 
-### Segundo melhor desempenho
+| Posição | Linha | Taxa por 1.000 pass. |
+|---|---|---|
+| 🥇 Melhor | E | 1,2 |
+| 🥈 | C | 2,0 |
+| 🥉 | A | 4,2 |
+| ⚠️ | B | 16,7 |
+| 🔴 Pior | D | 25,0 |
 
-**Linha C**
-- Alto fluxo de passageiros.
-- Baixa taxa de atrasos.
+> ⚠️ **Cuidado com a interpretação:** a Linha D tem poucos passageiros e muitos atrasos, mas os dados **não provam** que um causa o outro. Pode haver relação, o que merece investigação.
 
-### Pior desempenho
+## 🔍 Hipóteses para os atrasos (a investigar)
 
-**Linha D**
-- Menor fluxo de passageiros.
-- Maior quantidade de atrasos.
+Os dados disponíveis **não permitem confirmar** nenhuma causa. As hipóteses abaixo exigiriam novos dados:
 
----
-
-## 🔍 Possíveis Causas dos Atrasos
-
-- Problemas mecânicos.
-- Falta de veículos disponíveis.
-- Trânsito intenso.
-- Escalas operacionais inadequadas.
-- Planejamento ineficiente de rotas.
-
----
+| Hipótese | Dado necessário para testar |
+|---|---|
+| Problemas mecânicos | Registro de manutenção dos veículos |
+| Falta de veículos | Frota disponível por linha |
+| Trânsito intenso | Horário e trecho dos atrasos |
+| Escalas inadequadas | Escala de motoristas e horários |
 
 ## 🔧 Recomendações
 
-### Prioridade Alta
+| Prioridade | Ação |
+|---|---|
+| 🔴 Alta | Investigar a Linha D (taxa 25,0, quase 3,4× a média) |
+| 🟠 Média | Investigar a Linha B (taxa 16,7) |
+| 🟡 Rotina | Monitorar as taxas semanalmente |
+| 🟢 Boas práticas | Estudar o que a Linha E faz de diferente e replicar |
 
-- Investigar a Linha D.
-- Avaliar condições dos veículos.
-- Revisar horários operacionais.
+## ⚠️ Limitações
 
-### Prioridade Média
+- Apenas 5 linhas e um único período.
+- Sem horário, trajeto ou duração dos atrasos.
+- Não há dados que expliquem as causas.
 
-- Investigar atrasos da Linha B.
-- Monitorar desempenho semanalmente.
+## 🤖 Prompts utilizados
 
-### Boas Práticas
+> 👉 **Preencha com os seus prompts reais.** Esta seção mostra a sua habilidade em engenharia de prompt.
 
-- Replicar procedimentos da Linha E.
-- Utilizar a Linha C como referência operacional.
+**Prompt v1:**
+```
+[cole aqui o primeiro prompt que você escreveu]
+```
+**O que a IA respondeu / problema encontrado:** [descreva]
 
----
+**Prompt v2 (refinado):**
+```
+[cole aqui a versão melhorada]
+```
+**Resultado e aprendizado:** [o que melhorou e por quê]
 
-## 💡 Principais Insights
+## 🛠️ Ferramentas
 
-- A Linha E apresenta o melhor desempenho do sistema.
-- A Linha D necessita de intervenção imediata.
-- Existe oportunidade de melhoria operacional por meio da redistribuição de recursos.
+- Planilha: [Google Sheets / Excel]
+- IA: [Claude / ChatGPT / outra]
 
----
+## 🚀 Próximos passos
 
-## 🛠️ Habilidades Demonstradas
+- Adicionar gráfico de barras com a taxa de atrasos por linha.
+- Incluir dados por horário do dia para achar picos de atraso.
+- Cruzar com dados de manutenção e frota.
 
-- Limpeza de Dados
-- Análise de Dados
-- Interpretação de Indicadores
-- Engenharia de Prompt
-- Geração de Relatórios
-- Pensamento Analítico
+## 🧠 Habilidades demonstradas
 
----
-
-## 📚 Projeto Desenvolvido Para Estudos
-
-Projeto criado para prática de Análise de Dados e Engenharia de Prompt utilizando dados fictícios de transporte público.
+Verificação de dados · Taxas e proporções · Análise de concentração · Pensamento crítico · Recomendações priorizadas · Engenharia de prompt
